@@ -12,7 +12,7 @@
 | Mac Apple Silicon（M 系列） | `ChromeLiveCaptions-v0.2.2-macos-arm64.zip` | `Start-Captions.command` |
 | Mac Intel | `ChromeLiveCaptions-v0.2.2-macos-x64.zip` | `Start-Captions.command` |
 
-ZIP 內已附 Node.js 和 `START-HERE.txt`，不需要另裝 Node.js，也不需要自己跑指令。不要選 GitHub 自動附的 `Source code`。瀏覽器需要 Chrome 116 以上，或 Chromium 116 以上的 Brave。
+ZIP 內已附 Node.js 和 `START-HERE.txt`，不需要另裝 Node.js，也不需要自己跑指令。不要選 GitHub 自動附的 `Source code`。內附的執行檔需要 Windows 10 以上（x64）或 macOS 13.5 以上；瀏覽器需要 Chrome 116 以上，或 Chromium 116 以上的 Brave。
 
 ## 第一次安裝
 

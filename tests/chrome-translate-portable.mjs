@@ -18,8 +18,15 @@ let service;
 let output = "";
 
 try {
-  if (windows) execFileSync(join(process.env.SystemRoot, "System32", "tar.exe"), ["-xf", zip, "-C", scratch]);
-  else execFileSync("ditto", ["-x", "-k", zip, scratch]);
+  if (windows) {
+    // Windows tar.exe can lose non-ASCII destination paths under the runner's code page.
+    execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command",
+      "$ErrorActionPreference = 'Stop'; Expand-Archive -LiteralPath $env:KLT_ZIP -DestinationPath $env:KLT_EXTRACT"], {
+      env: { ...process.env, KLT_ZIP: zip, KLT_EXTRACT: scratch },
+    });
+  } else {
+    execFileSync("ditto", ["-x", "-k", zip, scratch]);
+  }
   const manifest = await readFile(join(root, "extension", "manifest.json"), "utf8");
   assert.equal(manifest, await readFile(join(root, "chrome-translate", "manifest.json"), "utf8"));
   for (const file of ["START-HERE.txt", "runtime/LICENSE.txt", "extension/js/gemini.js", "extension/js/pcm-worklet.js", "extension/vendor/opencc-cn2t.js"]) {
