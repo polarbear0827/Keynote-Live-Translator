@@ -29,6 +29,7 @@
 - [為什麼用它](#為什麼用它)
 - [功能導覽](#功能導覽)
 - [快速開始](#快速開始)
+- [Chrome／Brave 瀏覽器插件](chrome-translate/README.md)
 - [分享給觀眾](#分享給觀眾)
 - [技術架構](#技術架構)
 - [效能與容量](#效能與容量)
@@ -93,6 +94,8 @@
 - 自動備份到本機，App 意外關閉後可以還原。
 
 ## 快速開始
+
+只想在瀏覽器看影片時顯示繁體中文浮動字幕？請看 [Chrome／Brave 插件的安裝與使用](chrome-translate/README.md)。下面是 macOS App 的安裝步驟。
 
 1. 到 [Releases](https://github.com/polarbear0827/Keynote-Live-Translator/releases/latest) 下載 `KeynoteLiveTranslator-<版本>.pkg` 並安裝（macOS 12.3 以上；擷取電腦聲音需要 macOS 14.2 以上）。
 2. 開啟 App，輸入 OpenAI API key（在 platform.openai.com/api-keys 建立）。想用 Google Gemini，先到「設定 > AI 服務」把服務商改成 Google Gemini，再輸入 Gemini API key（在 Google AI Studio 的 aistudio.google.com/apikey 建立，免費方案就能試）。金鑰會立刻驗證，並檢查每個模型的使用權限；勾選「記住金鑰」才會存進 macOS 鑰匙圈。

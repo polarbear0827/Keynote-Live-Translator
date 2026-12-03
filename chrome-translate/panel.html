@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分頁即時翻譯</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <header class="top">
+    <img src="icons/logo-64.png" alt="" width="32" height="32">
+    <div>
+      <h1>分頁即時翻譯</h1>
+      <div class="model">繁體中文字幕</div>
+    </div>
+  </header>
+  <main>
+    <section class="controls" aria-label="翻譯控制">
+      <p id="status" class="status" data-phase="idle" role="status"><span></span>待機</p>
+      <button type="button" id="toggle" class="toggle start" disabled>開啟字幕</button>
+      <p id="notice" class="notice" role="status" hidden></p>
+    </section>
+  </main>
+  <details id="settings">
+    <summary>本機連線 <span id="connection">檢查中</span></summary>
+    <form id="key-form">
+      <label for="key">Gemini API 金鑰</label>
+      <input id="key" type="password" autocomplete="off" spellcheck="false" required>
+      <div class="actions">
+        <button type="submit" id="save">套用金鑰</button>
+        <button type="button" id="forget" disabled>清除金鑰</button>
+      </div>
+      <p id="key-feedback" class="notice" role="status" hidden></p>
+      <p class="privacy">開始後，分頁音訊將串流至 Google Gemini 處理。</p>
+    </form>
+  </details>
+</body>
+</html>
