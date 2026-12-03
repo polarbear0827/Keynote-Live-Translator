@@ -1,0 +1,22 @@
+分頁即時翻譯：Chrome／Brave 浮動字幕
+
+不用安裝 Node.js，不必輸入終端機指令。
+
+1. 完整解壓縮 ZIP（Windows 請用「全部解壓縮」）。不要直接在 ZIP 裡開啟檔案。
+2. Windows 雙擊 Start-Captions.cmd；Mac 雙擊 Start-Captions.command。
+   看到 http://127.0.0.1:8790 後，保持視窗開著。下次使用時雙擊同一個檔案即可。
+3. 第一次使用：Chrome 開啟 chrome://extensions，Brave 開啟 brave://extensions。
+   開啟「開發人員模式」，點「載入未封裝項目」，選擇這個解壓縮資料夾裡的 extension。
+   可以從瀏覽器工具列的拼圖選單把「分頁即時翻譯」固定起來。
+4. 打開要看的影片，點插件圖示。在「本機連線」貼上 Gemini API 金鑰，點「套用金鑰」。
+   建立金鑰：https://aistudio.google.com/apikey
+5. 點「開啟字幕」。字幕出現後可拖曳頂端的小把手，影片原聲會保留。
+   看片結束後，點插件圖示選「停止字幕」。不用服務時可以關閉啟動視窗。
+
+如果新視窗顯示 EADDRINUSE，表示連接埠 8790 已被使用。先關掉舊版字幕服務再重開。
+重新啟動服務後要重新套用金鑰；金鑰和字幕不會由插件寫入磁碟。
+音訊會直接送到 Google Gemini，使用量依 Google API 的方案計費。
+
+Mac 啟動腳本未經 Apple 公證，首次開啟可能有安全提示；不要關閉系統防護。
+請只下載官方 GitHub Releases 的 ZIP，使用 SHA256SUMS.txt 驗證檔案完整性。
+官方入口與完整說明：https://github.com/polarbear0827/Keynote-Live-Translator/tree/main/chrome-translate
