@@ -1,0 +1,86 @@
+name: Chrome portable packages
+
+on:
+  pull_request:
+    paths:
+      - 'chrome-translate/**'
+      - 'server/gemini.mjs'
+      - 'server/realtime.mjs'
+      - 'public/js/**'
+      - 'public/vendor/**'
+      - 'public/icons/**'
+      - 'tests/chrome-translate-portable.mjs'
+      - '.github/workflows/chrome-release.yml'
+  push:
+    tags:
+      - 'chrome-v*'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package and launch (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-x64
+            runner: windows-2025
+          - platform: macos-arm64
+            runner: macos-15
+          - platform: macos-x64
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Build portable ZIP with the pinned Node.js runtime
+        run: node chrome-translate/package.mjs
+
+      - name: Extract ZIP and run its launcher
+        run: node tests/chrome-translate-portable.mjs build/chrome-release/ChromeLiveCaptions-*-${{ matrix.platform }}.zip
+
+      - name: Upload verified ZIP
+        if: github.ref_type == 'tag'
+        uses: actions/upload-artifact@v4
+        with:
+          name: chrome-portable-${{ matrix.platform }}
+          path: build/chrome-release/ChromeLiveCaptions-*-${{ matrix.platform }}.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    if: github.ref_type == 'tag'
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chrome-portable-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Publish the browser add-on separately from the macOS app
+        working-directory: release-assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          assets=(ChromeLiveCaptions-*.zip)
+          test "${#assets[@]}" -eq 3
+          sha256sum "${assets[@]}" > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" "${assets[@]}" SHA256SUMS.txt \
+            --verify-tag --latest=false --title "Chrome／Brave 浮動字幕 ${GITHUB_REF_NAME#chrome-}" \
+            --notes-file ../chrome-translate/portable/RELEASE.md

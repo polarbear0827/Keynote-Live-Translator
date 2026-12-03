@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "分頁即時翻譯",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "將目前 Chrome 分頁的語音即時翻成繁體中文浮動字幕。",
   "minimum_chrome_version": "116",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoiEqOq30oM4vjcsZE3mvZUUd3AbStt7GpLzHmYnWAoEeb+NwbUAMrdAJYjPcHzS/uvueItgrhMDPRcTdB9QWbs91VDWFCF2DcA1h3xQnHFfxhbPMSCnV/vuS1KqxGiCoapi24TCOBG3dKYW13B28+oc4Ap0A3yXY8gSPBj+X93NBRPx7AIEq80fpGqBgW23rFbGdFPRsiUrKEUB3Z742GIdKX1hjivlALxfp37v7gh9+0vzdHvGJwq5t+7b+FtKg9HKIuMBaj8fp0u+x8gzZbsp5T7+B1mZ/dAJXcASmXwiM20Cwtd0mi3QHThtpeJRIaLOB1nCZEN5zZ1jwXtStEQIDAQAB",
