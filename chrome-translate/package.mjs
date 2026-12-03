@@ -27,6 +27,7 @@ const root = join(scratch, name);
 const releaseDir = fileURLToPath(new URL("../build/chrome-release/", import.meta.url));
 const zip = join(releaseDir, `${name}.zip`);
 const windows = process.platform === "win32";
+const tar = windows ? join(process.env.SystemRoot, "System32", "tar.exe") : "/usr/bin/tar";
 const runtime = windows ? "node.exe" : "node";
 const launcher = windows ? "Start-Captions.cmd" : "Start-Captions.command";
 
@@ -50,7 +51,7 @@ try {
   const upstreamZip = join(scratch, filename);
   await writeFile(upstreamZip, archive);
   const runtimeMember = windows ? `${nodeDir}/node.exe` : `${nodeDir}/bin/node`;
-  execFileSync("tar", ["-xf", upstreamZip, "-C", scratch, runtimeMember, `${nodeDir}/LICENSE`], { stdio: "inherit" });
+  execFileSync(tar, ["-xf", upstreamZip, "-C", scratch, runtimeMember, `${nodeDir}/LICENSE`], { stdio: "inherit" });
   await copyFile(join(scratch, runtimeMember), join(root, "runtime", runtime));
   await copyFile(join(scratch, nodeDir, "LICENSE"), join(root, "runtime", "LICENSE.txt"));
   if (!windows) {
@@ -58,7 +59,7 @@ try {
     await chmod(join(root, "runtime", runtime), 0o755);
   }
   await mkdir(releaseDir, { recursive: true });
-  execFileSync("tar", ["-a", "-cf", zip, "-C", scratch, name], { stdio: "inherit" });
+  execFileSync(tar, ["-a", "-cf", zip, "-C", scratch, name], { stdio: "inherit" });
   console.log(zip);
 } finally {
   await rm(scratch, { recursive: true, force: true, maxRetries: 4 });

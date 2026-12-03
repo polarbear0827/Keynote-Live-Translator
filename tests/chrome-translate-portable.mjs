@@ -18,7 +18,7 @@ let service;
 let output = "";
 
 try {
-  if (windows) execFileSync("tar", ["-xf", zip, "-C", scratch]);
+  if (windows) execFileSync(join(process.env.SystemRoot, "System32", "tar.exe"), ["-xf", zip, "-C", scratch]);
   else execFileSync("ditto", ["-x", "-k", zip, scratch]);
   const manifest = await readFile(join(root, "extension", "manifest.json"), "utf8");
   assert.equal(manifest, await readFile(join(root, "chrome-translate", "manifest.json"), "utf8"));
