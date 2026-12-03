@@ -48,6 +48,30 @@ jobs:
         timeout-minutes: 5
         run: npm run relay:load-test -- --viewers 300 --seconds 10 --ramp 3
 
+  windows-extension:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Build the unpacked extension
+        run: node chrome-translate/build.mjs
+
+      - name: Test the local token service
+        run: node --test tests/chrome-translate.test.mjs
+
+      - name: Install the browser test driver
+        run: npm install --prefix build/browser-smoke --no-audit --no-fund --no-package-lock puppeteer-core@26.0.0
+
+      - name: Capture a Chrome tab and display captions on Windows
+        run: node tests/chrome-translate-smoke.mjs
+
   macos:
     runs-on: macos-latest
     timeout-minutes: 20

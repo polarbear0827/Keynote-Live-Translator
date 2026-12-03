@@ -18,6 +18,8 @@
 
 <p align="center"><strong>繁體中文</strong> ｜ <a href="README.en.md">English</a></p>
 
+> **Windows／macOS 看影片用：** [安裝 Chrome／Brave 浮動字幕插件](chrome-translate/README.md)。保留影片原聲，直接在畫面上顯示繁體中文字幕，不必安裝 macOS App。
+
 <p align="center">
   <img src="docs/images/hero.png" alt="Keynote Live Translator 主視窗與觀眾手機畫面" />
 </p>

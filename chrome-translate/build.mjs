@@ -1,4 +1,5 @@
 import { copyFile, mkdir } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 
 const out = new URL("../build/chrome-translate/", import.meta.url);
 const publicDir = new URL("../public/", import.meta.url);
@@ -14,4 +15,4 @@ await Promise.all([
   ...extension.map((path) => copyFile(new URL(path, import.meta.url), new URL(path, out))),
   ...shared.map((path) => copyFile(new URL(path, publicDir), new URL(path, out))),
 ]);
-console.log(`Chrome 擴充功能：${decodeURIComponent(out.pathname)}`);
+console.log(`Chrome 擴充功能：${fileURLToPath(out)}`);
